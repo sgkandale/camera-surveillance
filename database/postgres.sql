@@ -1,0 +1,28 @@
+CREATE TABLE IF NOT EXISTS rtcs_users (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS rtcs_cameras (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    rtsp_url TEXT NOT NULL,
+    location VARCHAR(255),
+    enabled BOOLEAN DEFAULT TRUE,
+    user_id INT REFERENCES rtcs_users(id) ON DELETE CASCADE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_cameras_user_id ON rtcs_cameras(user_id);
+
+CREATE TABLE IF NOT EXISTS rtcs_alerts (
+    id SERIAL PRIMARY KEY,
+    camera_id INT REFERENCES rtcs_cameras(id) ON DELETE CASCADE,
+    status VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_alerts_camera_id ON rtcs_alerts(camera_id);

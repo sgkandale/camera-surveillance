@@ -1,0 +1,15 @@
+# Ignore all extensionless files (e.g. compiled binaries)
+*
+!*/
+!*.*
+
+# Allow tracking of this file itself
+!.gitignore
+
+# Standard web development files and folders to ignore
+node_modules/
+dist/
+.env
+.DS_Store
+worker_bin
+!*Dockerfile
